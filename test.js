@@ -206,6 +206,16 @@ function describeTestsWithOptions(options, postText) {
       assert.equal(md.render(replaceDelimiters(src, options)), expected);
     });
 
+    it('should remove the entire leading attribute from list items', () => {
+      src = '- {.red} Apple';
+      expected = '<ul>\n<li class="red">Apple</li>\n</ul>\n';
+      assert.equal(md.render(replaceDelimiters(src, options)), expected);
+
+      src = '1. {.red} Apple';
+      expected = '<ol>\n<li class="red">Apple</li>\n</ol>\n';
+      assert.equal(md.render(replaceDelimiters(src, options)), expected);
+    });
+
     it(replaceDelimiters('should add classes in nested lists', options), () => {
       src =  '- item 1{.a}\n';
       src += '  - nested item {.b}\n';
