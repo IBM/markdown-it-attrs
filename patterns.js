@@ -350,7 +350,7 @@ module.exports = options => {
         let content = token.content;
         let attrs = utils.getAttrs(content, content.indexOf(options.leftDelimiter), options);
         utils.addAttrs(attrs, tokens[i - 2]);
-        let trimmed = content.slice(content.indexOf(options.rightDelimiter) + 1);
+        let trimmed = content.slice(content.indexOf(options.rightDelimiter) + options.rightDelimiter.length);
         token.content = trimmed.replace(/^\s*/, '');
       }
     }, {

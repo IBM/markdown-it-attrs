@@ -520,7 +520,7 @@ module.exports = function (options) {
       var content = token.content;
       var attrs = utils.getAttrs(content, content.indexOf(options.leftDelimiter), options);
       utils.addAttrs(attrs, tokens[i - 2]);
-      var trimmed = content.slice(content.indexOf(options.rightDelimiter) + 1);
+      var trimmed = content.slice(content.indexOf(options.rightDelimiter) + options.rightDelimiter.length);
       token.content = trimmed.replace(/^\s*/, '');
     }
   }, {
