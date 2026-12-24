@@ -251,6 +251,12 @@ function describeTestsWithOptions(options, postText) {
       assert.equal(md.render(replaceDelimiters(src, options)), expected);
     });
 
+    it(replaceDelimiters('should preserve an id after an empty quoted value', options), () => {
+      src = '## Setup {title="" #setup}';
+      expected = '<h2 title="" id="setup">Setup</h2>\n';
+      assert.equal(md.render(replaceDelimiters(src, options)), expected);
+    });
+
     it(replaceDelimiters('should not create empty attributes', options), () => {
       src = 'text { .red }';
       expected = '<p class="red">text</p>\n';
